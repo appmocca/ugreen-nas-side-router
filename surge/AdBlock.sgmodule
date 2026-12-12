@@ -1,0 +1,7 @@
+#!name=基础去广告（免证书 / 低误杀）
+#!desc=集成秋风广告规则（AWAvenue，国产 App 低误杀）+ Sukka Reject Base，免 MITM 证书，Mac/iOS 通用
+#!category=去广告
+
+[Rule]
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Surge.list,REJECT
+DOMAIN-SET,https://ruleset.skk.moe/List/domainset/reject.conf,REJECT

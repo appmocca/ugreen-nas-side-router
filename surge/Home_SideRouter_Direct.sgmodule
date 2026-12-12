@@ -1,0 +1,10 @@
+#!name=Home Side-Router Direct
+#!desc=Match exact SSID/Wired + Gateway 192.168.31.2 to avoid double proxy
+#!category=家庭网络
+
+[SSID Setting]
+ROUTER:192.168.31.2 dns-server=system,encrypted-dns-server=off
+
+[Rule]
+AND,((SUBNET,SSID:<你的WiFi名>),(SUBNET,ROUTER:192.168.31.2)),DIRECT
+AND,((SUBNET,TYPE:WIRED),(SUBNET,ROUTER:192.168.31.2)),DIRECT

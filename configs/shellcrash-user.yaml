@@ -1,0 +1,50 @@
+# 放置于 OpenWrt/iStoreOS 的 /etc/ShellCrash/yamls/user.yaml
+# 作用：
+# 1. 将旁路由 Fake-IP 池错开至 198.19.0.0/16，避开手机/Mac Surge 内置的 198.18.0.0/16 防止撞车断流
+# 2. 对 geosite:cn 及国内常见 App 域名跳过 Fake-IP，直接返回真实国内 IP
+
+dns:
+  enable: true
+  listen: :1053
+  use-hosts: true
+  ipv6: false
+  default-nameserver: [ 223.5.5.5, 119.29.29.29 ]
+  direct-nameserver: [ 223.5.5.5, 119.29.29.29 ]
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.19.0.0/16
+  fake-ip-range6: fc00::/16
+  fake-ip-filter:
+    - 'geosite:cn'
+    - '+.xiaohongshu.com'
+    - '+.xhscdn.com'
+    - '+.xhslink.com'
+    - '*'
+    - '*.lan'
+    - '*.localdomain'
+    - '*.example'
+    - '*.invalid'
+    - '*.localhost'
+    - '*.test'
+    - '*.local'
+    - '*.home.arpa'
+    - '*.direct'
+    - 'time.*.com'
+    - 'time.*.gov'
+    - 'time.*.edu.cn'
+    - 'time.*.apple.com'
+    - 'time-ios.apple.com'
+    - 'ntp.*.com'
+    - '+.pool.ntp.org'
+    - 'music.163.com'
+    - '*.music.163.com'
+    - '*.126.net'
+    - 'y.qq.com'
+    - '*.y.qq.com'
+    - 'swdist.apple.com'
+    - 'Mijia Cloud'
+    - '+.market.xiaomi.com'
+    - '+.cmbchina.com'
+    - '+.cmbimg.com'
+    - '+.oray.com'
+    - '+.orayimg.com'
+  nameserver: [ 223.5.5.5, 119.29.29.29 ]

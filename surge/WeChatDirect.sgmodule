@@ -1,0 +1,7 @@
+#!name=微信直连（防发图/文件失败）
+#!desc=Mac 进程直连 + 社区维护 blackmatrix7/WeChat.list（每日自动更新，免手动维护）
+#!category=常用直连
+
+[Rule]
+PROCESS-NAME,WeChat,DIRECT
+RULE-SET,https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/WeChat/WeChat.list,DIRECT,update-interval=86400
